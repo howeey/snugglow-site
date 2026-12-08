@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SnugGlow — Support &amp; Help Center</title>
+  <meta name="description" content="SnugGlow Support &amp; Help Center — Apple Health sync, widgets, subscription management, and contact details.">
+  <style>
+    :root {
+      --bg-top: #17152b;
+      --bg-bottom: #231f3d;
+      --card: rgba(255, 255, 255, 0.065);
+      --card-border: rgba(255, 255, 255, 0.11);
+      --text-primary: #f6f4fb;
+      --text-secondary: #cbc6dc;
+      --text-tertiary: #9a94b3;
+      --honey: #f6cf7d;
+      --mint: #8edfc3;
+      --lavender: #b9a6f2;
+      --peach: #f5b19c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "SF Pro Text", "PingFang SC", "PingFang TC", "Hiragino Sans", "Apple SD Gothic Neo", "Noto Sans CJK SC", sans-serif;
+      color: var(--text-primary);
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    header {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(185, 166, 242, 0.32), rgba(246, 207, 125, 0.18));
+      border: 1px solid rgba(246, 207, 125, 0.45);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .nav-link {
+      color: var(--mint);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(142, 223, 195, 0.12);
+      border: 1px solid rgba(142, 223, 195, 0.3);
+    }
+    .nav-link:hover { background: rgba(142, 223, 195, 0.22); }
+    .lang-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 5px;
+      border-radius: 999px;
+      border: 1px solid var(--card-border);
+      width: fit-content;
+    }
+    .lang-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .lang-btn[aria-pressed="true"] {
+      background: var(--honey);
+      color: #17152b;
+    }
+    .hero-card, .section-card, .disclaimer-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      padding: 22px 22px;
+      margin-bottom: 14px;
+    }
+    .hero-card {
+      background: linear-gradient(145deg, rgba(246, 207, 125, 0.13), rgba(185, 166, 242, 0.09));
+      border-color: rgba(246, 207, 125, 0.32);
+    }
+    .disclaimer-card {
+      background: rgba(245, 177, 156, 0.07);
+      border-color: rgba(245, 177, 156, 0.24);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--honey);
+      background: rgba(246, 207, 125, 0.15);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 {
+      margin: 4px 0 8px;
+      font-size: 1.65rem;
+      line-height: 1.3;
+    }
+    h2 {
+      margin: 0 0 8px;
+      font-size: 1.08rem;
+      color: var(--honey);
+    }
+    .disclaimer-card h2 { color: var(--peach); }
+    p {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+    }
+    p + p { margin-top: 10px; }
+    .citation {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: var(--text-tertiary);
+    }
+    .mail-pill {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: var(--honey);
+      color: #17152b;
+      font-weight: 700;
+      font-size: 0.94rem;
+      text-decoration: none;
+    }
+    .placeholder-note {
+      margin-top: 12px;
+      padding: 10px 13px;
+      border-radius: 12px;
+      background: rgba(245, 177, 156, 0.13);
+      border: 1px dashed rgba(245, 177, 156, 0.5);
+      color: var(--peach);
+      font-size: 0.84rem;
+    }
+    a.ext-link {
+      color: var(--mint);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    a.ext-link:hover { text-decoration: underline; }
+    footer {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 0.83rem;
+      color: var(--text-tertiary);
+    }
+    [data-lang-panel] { display: none; }
+    [data-lang-panel].active { display: block; }
+  </style>
+  <noscript>
+    <style>
+      .lang-bar { display: none; }
+      [data-lang-panel] { display: block !important; margin-bottom: 36px; padding-bottom: 24px; border-bottom: 1px solid rgba(255,255,255,0.12); }
+    </style>
+  </noscript>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="topbar">
+        <a class="brand" href="support.html">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z" fill="#F6CF7D"/>
+              <circle cx="17.5" cy="6.5" r="1.4" fill="#8EDFC3"/>
+            </svg>
+          </span>
+          <span>SnugGlow</span>
+        </a>
+        <a class="nav-link" id="privacyNavLink" href="privacy.html">Privacy Policy →</a>
+      </div>
+
+      <nav class="lang-bar" aria-label="Language selector">
+        <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="true">English</button>
+        <button type="button" class="lang-btn" data-set-lang="zh-Hans" aria-pressed="false">简体中文</button>
+        <button type="button" class="lang-btn" data-set-lang="zh-Hant" aria-pressed="false">繁體中文</button>
+        <button type="button" class="lang-btn" data-set-lang="ja" aria-pressed="false">日本語</button>
+        <button type="button" class="lang-btn" data-set-lang="ko" aria-pressed="false">한국어</button>
+      </nav>
+    </header>
+
+    <!-- ==================== ENGLISH (Default) ==================== -->
+    <main data-lang-panel="en" class="active">
+      <section class="hero-card">
+        <span class="badge">Customer Support</span>
+        <h1>SnugGlow Support &amp; Help Center</h1>
+        <p>Need help with Apple Health sync, widgets, or your Starry Plus membership? Feel free to reach out anytime—including your iPhone model and iOS version helps us assist faster (no need to attach personal health screenshots).</p>
+        <a class="mail-pill" href="mailto:snugglow@icloud.com">Email Support: snugglow@icloud.com</a>
+        <p style="margin-top:12px;"><a class="ext-link" href="https://apps.apple.com/app/id6844467602" rel="noopener noreferrer">View SnugGlow on the App Store →</a></p>
+      </section>
+
+      <section class="section-card">
+        <h2>1. How do I sync sleep data from Apple Health or Apple Watch?</h2>
+        <p>Open <strong>iPhone Settings → Health → Data Access &amp; Devices → SnugGlow</strong> and make sure read access for Sleep, Heart Rate, and Heart Rate Variability is turned on. After waking up and unlocking your iPhone, pull down on the Home tab to refresh once your Apple Watch finishes syncing to Apple Health.</p>
+      </section>
+
+      <section class="section-card">
+        <h2>2. Can I use SnugGlow without wearing an Apple Watch?</h2>
+        <p>Yes. Tap <strong>Log Last Night's Sleep</strong> on the Home screen (or during onboarding) to record your bedtime, wake time, and morning feeling in 5 seconds. You can also enable Sleep Schedule in Apple's Health app so iPhone automatically estimates time in bed. When stage or heart rate metrics are unavailable, overall energy is scaled proportionally from your available records.</p>
+      </section>
+
+      <section class="section-card">
+        <h2>3. How do I add Home Screen, Lock Screen, or Control Center widgets?</h2>
+        <p>Touch and hold an empty area on your iPhone Home Screen or Lock Screen, tap <strong>Edit → Add Widget</strong>, and search for <strong>SnugGlow</strong>. Medium widgets automatically switch to a calm bedtime companion view at night, and tapping the paw button rotates gentle quotes. On iOS 18 or later, you can also add the <strong>Can't Sleep</strong> button to Control Center or Lock Screen shortcuts for dim, clock-free breathing companionship.</p>
+      </section>
+
+      <section class="section-card">
+        <h2>4. Managing Subscriptions, Free Trials &amp; Restoring Purchases</h2>
+        <p>"Annual Plan" is an auto-renewable subscription (eligible Apple Accounts receive a 7-day free trial and may cancel anytime in Settings before the trial ends without charge). Payment is charged to your Apple Account at confirmation of purchase or when the free trial ends, and renews automatically within 24 hours prior to the end of the current period unless auto-renew is turned off at least 24 hours before period end.</p>
+        <p>You can manage or cancel anytime under <strong>iPhone Settings → [Your Name] → Subscriptions</strong>. "Lifetime Unlock" is a one-time purchase that never auto-renews. When switching to a new iPhone with the same Apple Account, open SnugGlow → Profile / Starry Plus → <strong>Restore Purchases</strong>. Standard Apple Terms of Use apply: <a class="ext-link" href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" rel="noopener noreferrer">Apple Standard EULA</a>.</p>
+      </section>
+
+      <section class="disclaimer-card">
+        <h2>5. Wellness Reference &amp; Medical Disclaimer</h2>
+        <p>Body energy insights and routine tips in SnugGlow are intended solely for everyday wellness companionship and do not constitute medical advice or diagnosis. Please consult a qualified healthcare professional if you experience persistent sleep difficulties.</p>
+        <p>Sleep duration references the National Sleep Foundation (NSF) public guideline of 7–9 hours per night for adults (7–8 hours for ages 65+). SnugGlow defaults to an 8-hour nightly goal—customizable anytime in Settings—to gently reflect your rest.</p>
+        <p class="citation">Reference: Hirshkowitz M, et al. National Sleep Foundation's sleep time duration recommendations: methodology and results summary. Sleep Health, 2015, 1(1): 40–43.</p>
+      </section>
+    </main>
+
+    <!-- ==================== 简体中文 ==================== -->
+    <main data-lang-panel="zh-Hans">
+      <section class="hero-card">
+        <span class="badge">用户支持与帮助</span>
+        <h1>SnugGlow 技术支持与常见问题</h1>
+        <p>如果你在使用苹果健康同步、桌面小组件或星夜会员时遇到任何问题，欢迎随时写信联系我们（来信可附上 iPhone 机型与 iOS 版本，无需附带任何个人健康隐私截图）。</p>
+        <a class="mail-pill" href="mailto:snugglow@icloud.com">联系邮箱：snugglow@icloud.com</a>
+        <p style="margin-top:12px;"><a class="ext-link" href="https://apps.apple.com/app/id6844467602" rel="noopener noreferrer">在 App Store 查看 SnugGlow →</a></p>
+      </section>
+
+      <section class="section-card">
+        <h2>1. 如何同步 Apple 健康与 Apple Watch 的睡眠数据？</h2>
+        <p>请前往 <strong>iPhone「设置」→「健康」→「数据访问与设备」→「SnugGlow」</strong>，确认已开启「睡眠」「心率」「心率变异性」读取权限。早晨醒来解锁手机、待手表完成蓝牙同步后，打开 SnugGlow 或在首页轻轻下拉即可更新昨晚的身体能量状态。</p>
+      </section>
+
+      <section class="section-card">
+        <h2>2. 没有戴 Apple Watch 可以使用吗？</h2>
+        <p>完全可以。点击首页（或引导页）的<strong>「手动记录昨晚的睡眠」</strong>，5 秒钟选一下入睡时刻、起床时刻与醒来感受即可陪伴记录；也可在系统「健康 → 睡眠」开启睡眠定时由 iPhone 自动记录卧床时间。缺少深睡或心率数据时不会算作空缺扣减，而是按已有记录等比换算整体能量状态。</p>
+      </section>
+
+      <section class="section-card">
+        <h2>3. 如何添加桌面/锁屏小组件与控制中心「睡不着」按钮？</h2>
+        <p>长按 iPhone 桌面空白处或锁屏界面，点击<strong>「编辑」→「添加小组件」</strong>并搜索 <strong>SnugGlow</strong> 即可添加。桌面组件会在夜间自动切换为柔和的晚安趴睡陪伴态，点击中号组件右上角小爪子还能切换陪伴短句。在 iOS 18 及以上系统，还可在控制中心或锁屏底部快捷位添加<strong>「睡不着」</strong>按钮，一键打开无时钟极暗慢呼吸陪伴页。</p>
+      </section>
+
+      <section class="section-card">
+        <h2>4. 订阅管理、7 天免费试用取消与恢复购买</h2>
+        <p>「年度陪伴」为自动续期订阅（符合首单试用资格的 Apple 账户可享前 7 天免费试养，试用期内随时可在系统设置取消且不会扣款）：免费试用期结束或确认购买后将从 Apple 账户扣款，订阅会在到期前 24 小时内按年度价格自动续订，除非你在当前周期结束前至少 24 小时关闭自动续订。</p>
+        <p>你可随时前往 <strong>iPhone「设置」→ 你的名字 →「订阅」</strong>管理或取消自动续订。「永久买断」为一次性购买，不会自动续费。更换新手机并登录同一 Apple 账户后，在 App 内进入「我的 / 星夜会员」点击<strong>「恢复购买」</strong>即可免费找回权益。适用条款：<a class="ext-link" href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" rel="noopener noreferrer">Apple 标准最终用户许可协议（EULA）</a>。</p>
+      </section>
+
+      <section class="disclaimer-card">
+        <h2>5. 睡眠科学参考依据与健康免责声明</h2>
+        <p>本软件提供的身体能量状态与作息建议仅作日常健康陪伴参考，不构成任何医疗诊断建议。如果长期睡不好或身体不舒服，请及时咨询专业医生。</p>
+        <p>睡眠时长参考美国国家睡眠基金会（NSF）成人每晚 7–9 小时的公开科学指南（65 岁及以上为 7–8 小时）。SnugGlow 默认以 8 小时作为每晚小目标（你也可在设置中按需调整），用来温和评估身体休息状态。</p>
+        <p class="citation">参考文献：Hirshkowitz M, et al. National Sleep Foundation's sleep time duration recommendations: methodology and results summary. Sleep Health, 2015, 1(1): 40–43.</p>
+      </section>
+    </main>
+
+    <!-- ==================== 繁體中文 ==================== -->
+    <main data-lang-panel="zh-Hant">
+      <section class="hero-card">
+        <span class="badge">使用者支援與說明</span>
+        <h1>SnugGlow 技術支援與常見問題</h1>
+        <p>若在使用 Apple 健康同步、桌面小工具或星夜會員時遇到任何問題，歡迎隨時來信與我們聯絡（信中可附上 iPhone 機型與 iOS 版本，無需附上個人健康資料截圖）。</p>
+        <a class="mail-pill" href="mailto:snugglow@icloud.com">聯絡信箱：snugglow@icloud.com</a>
+        <p style="margin-top:12px;"><a class="ext-link" href="https://apps.apple.com/app/id6844467602" rel="noopener noreferrer">在 App Store 查看 SnugGlow →</a></p>
+      </section>
+
+      <section class="section-card">
+        <h2>1. 如何同步 Apple 健康與 Apple Watch 的睡眠資料？</h2>
+        <p>請前往 <strong>iPhone「設定」→「健康」→「資料取用與裝置」→「SnugGlow」</strong>，確認已開啟「睡眠」「心率」「心率變異性」讀取權限。早晨醒來解鎖手機、待手錶完成藍牙同步後，打開 SnugGlow 或在首頁下拉即可更新昨晚的身體能量狀態。</p>
+      </section>
+
+      <section class="section-card">
+        <h2>2. 沒有戴 Apple Watch 可以使用嗎？</h2>
+        <p>完全可以。點擊首頁（或引導頁）的<strong>「手動記錄昨晚的睡眠」</strong>，花 5 秒選擇入睡時刻、起床時刻與醒來感受即可記錄；也可在系統「健康 → 睡眠」開啟睡眠排程由 iPhone 自動記錄臥床時間。缺少深睡或心率資料時不會算作空缺扣減，而是按已有紀錄等比換算整體能量狀態。</p>
+      </section>
+
+      <section class="section-card">
+        <h2>3. 如何加入桌面/鎖定畫面小工具與控制中心「睡不著」按鈕？</h2>
+        <p>長按 iPhone 桌面空白處或鎖定畫面，點擊<strong>「編輯」→「加入小工具」</strong>並搜尋 <strong>SnugGlow</strong> 即可加入。小工具會在夜間自動切換為溫柔的晚安趴睡陪伴態，輕點中號小工具右上角小爪子還能切換陪伴短句。在 iOS 18 及以上系統，也可於控制中心或鎖定畫面底部加入<strong>「睡不著」</strong>按鈕，一鍵開啟無時鐘微光慢呼吸陪伴。</p>
+      </section>
+
+      <section class="section-card">
+        <h2>4. 訂閱管理、7 天免費試用取消與恢復購買</h2>
+        <p>「年度陪伴」為自動續期訂閱（符合首單試用資格的 Apple 帳號可享前 7 天免費試養，試用期內隨時可在系統設定取消且不會扣款）：免費試用期結束或確認購買後將從 Apple 帳號扣款，訂閱會在到期前 24 小時內按年度價格自動續訂，除非你在目前週期結束前至少 24 小時關閉自動續訂。</p>
+        <p>可隨時在 <strong>iPhone「設定」→ 你的名字 →「訂閱項目」</strong>中管理或取消。「永久買斷」為一次性購買，不會自動續費。更換新手機並登入同一 Apple 帳號後，於 App 內「我的 / 星夜會員」點擊<strong>「恢復購買」</strong>即可同步權益。適用條款：<a class="ext-link" href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" rel="noopener noreferrer">Apple 標準終端使用者授權合約（EULA）</a>。</p>
+      </section>
+
+      <section class="disclaimer-card">
+        <h2>5. 睡眠科學參考依據與健康免責聲明</h2>
+        <p>本軟體提供的身體能量狀態與作息建議僅作日常健康陪伴參考，不構成任何醫療診斷建議。如果長期睡不好或身體不舒服，請及時諮詢專業醫師。</p>
+        <p>睡眠時長參考美國國家睡眠基金會（NSF）成人每晚 7–9 小時的公開科學指南（65 歲及以上為 7–8 小時）。SnugGlow 預設以 8 小時作為每晚小目標（你也可在設定中按需調整），用來溫和評估身體休息狀態。</p>
+        <p class="citation">參考文獻：Hirshkowitz M, et al. National Sleep Foundation's sleep time duration recommendations: methodology and results summary. Sleep Health, 2015, 1(1): 40–43.</p>
+      </section>
+    </main>
+
+    <!-- ==================== 日本語 ==================== -->
+    <main data-lang-panel="ja">
+      <section class="hero-card">
+        <span class="badge">サポート・ヘルプセンター</span>
+        <h1>SnugGlow サポート・よくある質問</h1>
+        <p>ヘルスケア連携、ウィジェットの設定、メンバーシップに関するご不明点がございましたら、いつでもお気軽にお問い合わせください（iPhone の機種名と iOS バージョンを添えていただくとスムーズです。個人の健康データのスクリーンショット添付は不要です）。</p>
+        <a class="mail-pill" href="mailto:snugglow@icloud.com">メールでお問い合わせ：snugglow@icloud.com</a>
+        <p style="margin-top:12px;"><a class="ext-link" href="https://apps.apple.com/app/id6844467602" rel="noopener noreferrer">App Store で SnugGlow を見る →</a></p>
+      </section>
+
+      <section class="section-card">
+        <h2>1. Apple「ヘルスケア」や Apple Watch の睡眠データを同期するには？</h2>
+        <p><strong>iPhone の「設定」→「ヘルスケア」→「データアクセスとデバイス」→「SnugGlow」</strong>を開き、「睡眠」「心拍数」「心拍変動」の読み取り権限がオンになっているかご確認ください。起床後に iPhone のロックを解除し、Watch の同期完了後にホーム画面を下に引くと最新の充電状態に更新されます。</p>
+      </section>
+
+      <section class="section-card">
+        <h2>2. Apple Watch を着けずに眠った日も使えますか？</h2>
+        <p>はい。ホーム画面（または初回ガイド）の<strong>「昨夜の睡眠を手動で記録」</strong>から、就寝・起床時刻と目覚めの気分を5秒で記録できます。また、純正「ヘルスケア → 睡眠」のスケジュールをオンにすると iPhone が就床時間を自動記録します。Watch 未着用で一部の項目がない日もマイナス評価にはならず、記録のある項目からバランスよく算出します。</p>
+      </section>
+
+      <section class="section-card">
+        <h2>3. ウィジェットやコントロールセンターの「眠れない」ボタンの追加方法</h2>
+        <p>ホーム画面またはロック画面を長押しし、<strong>「編集」→「ウィジェットを追加」</strong>から <strong>SnugGlow</strong> を検索して追加できます。夜間はおやすみ見守りモードへ自動で切り替わり、中サイズ右上の肉球ボタンで相棒のひとことを切り替えられます。iOS 18 以降ではコントロールセンターやロック画面下部に<strong>「眠れない」</strong>ボタンを追加し、時計表示のない暗めの呼吸ページをすぐ開けます。</p>
+      </section>
+
+      <section class="section-card">
+        <h2>4. サブスクリプションの管理・無料トライアル解約・購入の復元</h2>
+        <p>「年間プラン」は自動更新サブスクリプションです（初回対象の Apple Account は最初の7日間無料でお試しいただけ、期間終了の24時間前までに設定から解約すれば料金はかかりません）。無料期間終了時または購入確定時に Apple Account に課金され、現在の期間終了の24時間前までに自動更新をオフにしない限り年額で自動更新されます。</p>
+        <p><strong>iPhone の「設定」→ 自分の名前 →「サブスクリプション」</strong>からいつでも管理・解約できます。「買い切りプラン」は一度の購入で自動更新されません。機種変更時は同じ Apple Account でサインインし、アプリ内の「マイページ / メンバーシップ」から<strong>「購入を復元」</strong>をタップしてください。利用規約：<a class="ext-link" href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" rel="noopener noreferrer">Apple 標準使用許諾契約（EULA）</a>。</p>
+      </section>
+
+      <section class="disclaimer-card">
+        <h2>5. 睡眠ガイドラインの参考根拠と医療免責事項</h2>
+        <p>本アプリが提供するからだの充電状態や生活リズムの提案は、日常のウェルネス習慣に寄り添う参考情報であり、医療上の診断や助言ではありません。眠りの悩みや体調不良が続く場合は専門医にご相談ください。</p>
+        <p>睡眠時間は米国国立睡眠財団（NSF）の成人向け推奨ガイドライン（1晩7〜9時間、65歳以上は7〜8時間）を参考にしています。SnugGlow では初期目標を8時間（設定からいつでも変更可能）とし、休息状態をやさしく見つめます。</p>
+        <p class="citation">参考文献：Hirshkowitz M, et al. National Sleep Foundation's sleep time duration recommendations: methodology and results summary. Sleep Health, 2015, 1(1): 40–43.</p>
+      </section>
+    </main>
+
+    <!-- ==================== 한국어 ==================== -->
+    <main data-lang-panel="ko">
+      <section class="hero-card">
+        <span class="badge">고객지원 및 도움말</span>
+        <h1>SnugGlow 고객지원 및 자주 묻는 질문</h1>
+        <p>Apple 건강 연동, 위젯 추가 또는 멤버십 이용 중 궁금한 점이 있다면 언제든 메일로 문의해 주세요(사용 중인 iPhone 모델과 iOS 버전을 함께 적어 주시면 더욱 빠르게 도와드릴 수 있으며, 개인 건강 데이터 스크린샷은 첨부하지 않으셔도 됩니다).</p>
+        <a class="mail-pill" href="mailto:snugglow@icloud.com">이메일 문의: snugglow@icloud.com</a>
+        <p style="margin-top:12px;"><a class="ext-link" href="https://apps.apple.com/app/id6844467602" rel="noopener noreferrer">App Store에서 SnugGlow 보기 →</a></p>
+      </section>
+
+      <section class="section-card">
+        <h2>1. Apple 건강 및 Apple Watch 수면 데이터는 어떻게 연동하나요?</h2>
+        <p><strong>iPhone '설정' → '건강' → '데이터 접근 및 기기' → 'SnugGlow'</strong>에서 수면, 심박수, 심박 변이도 읽기 권한이 켜져 있는지 확인해 주세요. 아침에 일어나 iPhone 잠금을 해제하고 워치 동기화가 완료된 뒤 홈 화면을 아래로 당기면 어젯밤 몸 에너지 상태가 업데이트됩니다.</p>
+      </section>
+
+      <section class="section-card">
+        <h2>2. Apple Watch 없이도 사용할 수 있나요?</h2>
+        <p>네, 물론입니다. 홈 화면(또는 시작 가이드)의 <strong>'어젯밤 수면 직접 기록하기'</strong>를 눌러 취침·기상 시각과 아침 기분을 5초 만에 기록할 수 있습니다. 또한 기본 '건강 → 수면'에서 수면 일정을 켜면 iPhone이 침대에 머문 시간을 자동으로 기록합니다. 워치 미착용 등으로 일부 데이터가 없을 때도 불이익 없이 기록된 항목만으로 전체 에너지 상태를 비례 환산합니다.</p>
+      </section>
+
+      <section class="section-card">
+        <h2>3. 홈/잠금 화면 위젯과 제어 센터 '잠이 안 와요' 버튼 추가 방법</h2>
+        <p>홈 화면이나 잠금 화면의 빈 곳을 길게 누른 뒤 <strong>'편집' → '위젯 추가'</strong>에서 <strong>SnugGlow</strong>를 검색해 추가하세요. 밤에는 포근한 취침 동행 모드로 자동 전환되며, 중간 크기 위젯 오른쪽 위의 발바닥 버튼을 누르면 친구의 한마디가 바뀝니다. iOS 18 이상에서는 제어 센터나 잠금 화면 하단에 <strong>'잠이 안 와요'</strong> 버튼을 추가해 시계 없는 은은한 호흡 페이지를 바로 열 수 있습니다.</p>
+      </section>
+
+      <section class="section-card">
+        <h2>4. 구독 관리, 7일 무료 체험 해지 및 구매 복원</h2>
+        <p>'연간 플랜'은 자동 갱신 구독입니다(첫 체험 자격이 있는 Apple 계정은 첫 7일간 무료로 이용할 수 있으며 무료 체험 종료 최소 24시간 전에 설정에서 해지하면 요금이 청구되지 않습니다). 무료 체험 종료 시점 또는 구매 확인 시 Apple 계정으로 결제되며, 현재 구독 기간 종료 최소 24시간 전에 자동 갱신을 끄지 않으면 연간 요금으로 자동 갱신됩니다.</p>
+        <p><strong>iPhone '설정' → 사용자 이름 → '구독'</strong>에서 언제든 관리하거나 해지할 수 있습니다. '평생 소장'은 1회성 결제로 자동 갱신되지 않습니다. 기기를 변경한 경우 동일한 Apple 계정으로 로그인한 뒤 앱 내 '내 공간 / 멤버십'에서 <strong>'구매 복원'</strong>을 눌러 혜택을 복원하세요. 이용 약관: <a class="ext-link" href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" rel="noopener noreferrer">Apple 표준 최종 사용자 사용권 계약(EULA)</a>.</p>
+      </section>
+
+      <section class="disclaimer-card">
+        <h2>5. 수면 가이드라인 참고 근거 및 의학적 면책 안내</h2>
+        <p>SnugGlow가 제공하는 몸 에너지 상태와 수면 리듬 안내는 일상의 웰니스 참고용이며 의학적 진단이나 진료를 대신하지 않습니다. 수면 불편이나 건강 이상이 지속될 경우 전문 의료진과 상담해 주세요.</p>
+        <p>수면 시간은 미국 국립수면재단(NSF)의 성인 권장 가이드라인(1박 7–9시간, 65세 이상 7–8시간)을 참고합니다. SnugGlow는 기본 목표를 8시간(설정에서 언제든 변경 가능)으로 두어 휴식 상태를 부드럽게 살펴봅니다.</p>
+        <p class="citation">참고 문헌: Hirshkowitz M, et al. National Sleep Foundation's sleep time duration recommendations: methodology and results summary. Sleep Health, 2015, 1(1): 40–43.</p>
+      </section>
+    </main>
+
+    <footer>
+      <p>© 2026 SnugGlow · <a class="ext-link" href="https://apps.apple.com/app/id6844467602" rel="noopener noreferrer">Download on the App Store</a> · <a class="ext-link" href="mailto:snugglow@icloud.com">snugglow@icloud.com</a></p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var titles = {
+        "en": "SnugGlow — Support & Help Center",
+        "zh-Hans": "SnugGlow — 技术支持与常见问题",
+        "zh-Hant": "SnugGlow — 技術支援與常見問題",
+        "ja": "SnugGlow — サポート・よくある質問",
+        "ko": "SnugGlow — 고객지원 및 자주 묻는 질문"
+      };
+      var navLabels = {
+        "en": "Privacy Policy →",
+        "zh-Hans": "隐私政策 →",
+        "zh-Hant": "隱私權政策 →",
+        "ja": "プライバシーポリシー →",
+        "ko": "개인정보 처리방침 →"
+      };
+
+      function matchLocale(raw) {
+        if (!raw) return null;
+        var s = String(raw).trim().replace(/_/g, "-").toLowerCase();
+        if (s === "zh-hans" || s === "hans") return "zh-Hans";
+        if (s === "zh-hant" || s === "hant") return "zh-Hant";
+        if (s.indexOf("zh") === 0) {
+          var parts = s.split("-");
+          if (s.indexOf("hant") !== -1 || parts.indexOf("tw") !== -1 || parts.indexOf("hk") !== -1 || parts.indexOf("mo") !== -1) {
+            return "zh-Hant";
+          }
+          return "zh-Hans";
+        }
+        if (s.indexOf("ja") === 0) return "ja";
+        if (s.indexOf("ko") === 0) return "ko";
+        if (s.indexOf("en") === 0) return "en";
+        return null;
+      }
+
+      function detectInitialLang() {
+        try {
+          var params = new URLSearchParams(window.location.search);
+          var fromQuery = matchLocale(params.get("lang"));
+          if (fromQuery) return fromQuery;
+        } catch (e) {}
+        var list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || "en"];
+        var primary = list[0];
+        return matchLocale(primary) || "en";
+      }
+
+      function applyLang(lang, updateUrl) {
+        var target = titles[lang] ? lang : "en";
+        document.documentElement.lang = target;
+        document.title = titles[target];
+        var panels = document.querySelectorAll("[data-lang-panel]");
+        for (var i = 0; i < panels.length; i++) {
+          var active = panels[i].getAttribute("data-lang-panel") === target;
+          panels[i].classList.toggle("active", active);
+        }
+        var btns = document.querySelectorAll("[data-set-lang]");
+        for (var j = 0; j < btns.length; j++) {
+          var pressed = btns[j].getAttribute("data-set-lang") === target;
+          btns[j].setAttribute("aria-pressed", pressed ? "true" : "false");
+        }
+        var nav = document.getElementById("privacyNavLink");
+        if (nav) {
+          nav.textContent = navLabels[target];
+          nav.setAttribute("href", "privacy.html?lang=" + encodeURIComponent(target));
+        }
+        if (updateUrl && window.history && window.history.replaceState) {
+          try {
+            var u = new URL(window.location.href);
+            u.searchParams.set("lang", target);
+            window.history.replaceState(null, "", u.toString());
+          } catch (e) {}
+        }
+      }
+
+      var buttons = document.querySelectorAll("[data-set-lang]");
+      for (var k = 0; k < buttons.length; k++) {
+        buttons[k].addEventListener("click", function () {
+          applyLang(this.getAttribute("data-set-lang"), true);
+        });
+      }
+
+      applyLang(detectInitialLang(), false);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SnugGlow — Privacy Policy</title>
+  <meta name="description" content="SnugGlow Privacy Policy — 100% on-device sleep companionship. Zero accounts, zero servers, zero tracking.">
+  <style>
+    :root {
+      --bg-top: #17152b;
+      --bg-bottom: #231f3d;
+      --card: rgba(255, 255, 255, 0.065);
+      --card-border: rgba(255, 255, 255, 0.11);
+      --text-primary: #f6f4fb;
+      --text-secondary: #cbc6dc;
+      --text-tertiary: #9a94b3;
+      --honey: #f6cf7d;
+      --mint: #8edfc3;
+      --lavender: #b9a6f2;
+      --peach: #f5b19c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "SF Pro Text", "PingFang SC", "PingFang TC", "Hiragino Sans", "Apple SD Gothic Neo", "Noto Sans CJK SC", sans-serif;
+      color: var(--text-primary);
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    header {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(185, 166, 242, 0.32), rgba(246, 207, 125, 0.18));
+      border: 1px solid rgba(246, 207, 125, 0.45);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .nav-link {
+      color: var(--honey);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(246, 207, 125, 0.13);
+      border: 1px solid rgba(246, 207, 125, 0.3);
+    }
+    .nav-link:hover { background: rgba(246, 207, 125, 0.22); }
+    .lang-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 5px;
+      border-radius: 999px;
+      border: 1px solid var(--card-border);
+      width: fit-content;
+    }
+    .lang-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .lang-btn[aria-pressed="true"] {
+      background: var(--honey);
+      color: #17152b;
+    }
+    .hero-card, .section-card, .contact-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      padding: 22px 22px;
+      margin-bottom: 14px;
+    }
+    .hero-card {
+      background: linear-gradient(145deg, rgba(142, 223, 195, 0.11), rgba(185, 166, 242, 0.08));
+      border-color: rgba(142, 223, 195, 0.28);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--mint);
+      background: rgba(142, 223, 195, 0.14);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 {
+      margin: 4px 0 6px;
+      font-size: 1.65rem;
+      line-height: 1.3;
+    }
+    .meta {
+      margin: 0 0 12px;
+      font-size: 0.85rem;
+      color: var(--text-tertiary);
+    }
+    h2 {
+      margin: 0 0 8px;
+      font-size: 1.08rem;
+      color: var(--honey);
+    }
+    p {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+    }
+    p + p { margin-top: 10px; }
+    .summary-quote {
+      margin: 18px 0;
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: rgba(246, 207, 125, 0.1);
+      border: 1px solid rgba(246, 207, 125, 0.28);
+      color: var(--honey);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .placeholder-note {
+      margin-top: 12px;
+      padding: 10px 13px;
+      border-radius: 12px;
+      background: rgba(245, 177, 156, 0.13);
+      border: 1px dashed rgba(245, 177, 156, 0.5);
+      color: var(--peach);
+      font-size: 0.84rem;
+    }
+    a.mail-link {
+      color: var(--mint);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    a.mail-link:hover { text-decoration: underline; }
+    footer {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 0.83rem;
+      color: var(--text-tertiary);
+    }
+    [data-lang-panel] { display: none; }
+    [data-lang-panel].active { display: block; }
+  </style>
+  <noscript>
+    <style>
+      .lang-bar { display: none; }
+      [data-lang-panel] { display: block !important; margin-bottom: 36px; padding-bottom: 24px; border-bottom: 1px solid rgba(255,255,255,0.12); }
+    </style>
+  </noscript>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="topbar">
+        <a class="brand" href="privacy.html">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z" fill="#F6CF7D"/>
+              <circle cx="17.5" cy="6.5" r="1.4" fill="#8EDFC3"/>
+            </svg>
+          </span>
+          <span>SnugGlow</span>
+        </a>
+        <a class="nav-link" id="supportNavLink" href="support.html">Support &amp; FAQ →</a>
+      </div>
+
+      <nav class="lang-bar" aria-label="Language selector">
+        <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="true">English</button>
+        <button type="button" class="lang-btn" data-set-lang="zh-Hans" aria-pressed="false">简体中文</button>
+        <button type="button" class="lang-btn" data-set-lang="zh-Hant" aria-pressed="false">繁體中文</button>
+        <button type="button" class="lang-btn" data-set-lang="ja" aria-pressed="false">日本語</button>
+        <button type="button" class="lang-btn" data-set-lang="ko" aria-pressed="false">한국어</button>
+      </nav>
+    </header>
+
+    <!-- ==================== ENGLISH (Default) ==================== -->
+    <main data-lang-panel="en" class="active">
+      <section class="hero-card">
+        <span class="badge">100% On-Device Privacy</span>
+        <h1>SnugGlow Privacy Policy</h1>
+        <p class="meta">Effective &amp; Last Updated: December 8, 2026</p>
+        <p><strong>Your Sleep Belongs Only to You.</strong> SnugGlow runs 100% locally on your iPhone—no accounts, no cloud servers of our own. Here is a plain-language overview of what data the app touches and where it lives.</p>
+      </section>
+
+      <section class="section-card">
+        <h2>1. Apple Health Data: Read-Only &amp; On-Device</h2>
+        <p>Only after you explicitly grant permission in iOS does SnugGlow read Sleep Analysis, Heart Rate, and Heart Rate Variability (HRV) from Apple Health to gently reflect your daily body energy and rest rhythm. We never write, modify, or delete your Health records, and we never upload them to any external server.</p>
+      </section>
+
+      <section class="section-card">
+        <h2>2. Manual Sleep Logs &amp; Preferences: Stored Locally</h2>
+        <p>Bedtimes, wake times, morning feelings, sleep goals, and companion theme choices you enter manually stay inside local app storage on your iPhone. Shareable sleep cards and sleep journals are rendered offline right on your device. Deleting the app removes this local app storage.</p>
+      </section>
+
+      <section class="section-card">
+        <h2>3. Home Screen &amp; Lock Screen Widgets: Local App Group Only</h2>
+        <p>Your widget's energy bar and companion lines sync between the SnugGlow app and its widget extension on the same iPhone using Apple's local App Group container (<code>group.com.yuanhao.SleepWatch</code>)—with zero network traffic.</p>
+      </section>
+
+      <section class="section-card">
+        <h2>4. Membership Purchases: Handled Directly by Apple</h2>
+        <p>All Starry Plus subscriptions and one-time purchases are processed securely by Apple's App Store via StoreKit 2. We never receive or store your payment card or billing details—the app only checks on-device whether membership entitlement is active.</p>
+      </section>
+
+      <section class="section-card">
+        <h2>5. Zero Ads, Zero Analytics, Zero Tracking</h2>
+        <p>SnugGlow contains no advertisements, no third-party analytics SDKs, and no crash-reporting trackers. We never track you across other apps or websites, and your Apple Health or sleep data is never sold, shared with third parties, or used for marketing.</p>
+      </section>
+
+      <section class="section-card">
+        <h2>6. Revoking Access &amp; Deleting Data Anytime</h2>
+        <p>You can turn off SnugGlow's Apple Health read permission anytime under <strong>iPhone Settings → Health → Data Access &amp; Devices → SnugGlow</strong>, and continue using 5-second manual logging. Because we hold no server-side copies, uninstalling SnugGlow immediately deletes all local logs and settings stored by the app on your iPhone.</p>
+      </section>
+
+      <div class="summary-quote">
+        In short: 100% of your Apple Health and sleep logs stay privately on your iPhone and are never uploaded to any external server.
+      </div>
+
+      <section class="contact-card">
+        <h2>7. Contact Us</h2>
+        <p>If you have any questions about this Privacy Policy or SnugGlow (<a class="mail-link" href="https://apps.apple.com/app/id6844467602" rel="noopener noreferrer">App Store</a>), please email us at <a class="mail-link" href="mailto:snugglow@icloud.com">snugglow@icloud.com</a>.</p>
+      </section>
+    </main>
+
+    <!-- ==================== 简体中文 ==================== -->
+    <main data-lang-panel="zh-Hans">
+      <section class="hero-card">
+        <span class="badge">100% 手机本地隐私保护</span>
+        <h1>SnugGlow 隐私政策</h1>
+        <p class="meta">生效与最后更新日期：2026 年 12 月 8 日</p>
+        <p><strong>你的睡眠，只属于你。</strong>SnugGlow 是一款纯本地运行的 App：没有账号系统，也没有自己的服务器。下面用大白话说清楚我们会碰到哪些数据、放在哪里。</p>
+      </section>
+
+      <section class="section-card">
+        <h2>1. 苹果健康数据：只读，不出手机</h2>
+        <p>在你允许后，SnugGlow 只会读取 Apple 健康中的「睡眠分析」「心率」与「心率变异性（HRV）」数据，用来温和呈现每天的身体能量状态与作息节律。我们不会写入、修改或删除你的任何健康记录，也绝不会把它们上传到任何外部服务器。</p>
+      </section>
+
+      <section class="section-card">
+        <h2>2. 手动睡眠记录与偏好设置：存在这台手机里</h2>
+        <p>你手动填写的入睡时间、起床时间、醒来感受、睡眠小目标与伙伴主题偏好，只保存在这台 iPhone 的 App 本地存储中；晚安日签与睡眠手账图片也在本机离线绘制生成。卸载并删除 App 时，这些本地数据会一并被清除。</p>
+      </section>
+
+      <section class="section-card">
+        <h2>3. 桌面与锁屏小组件：同一台手机内传递</h2>
+        <p>小组件显示的能量条与伙伴陪伴语，仅通过 iOS 系统提供的本机 App Group 容器（<code>group.com.yuanhao.SleepWatch</code>）在主应用与小组件扩展之间离线同步，全程不经过网络。</p>
+      </section>
+
+      <section class="section-card">
+        <h2>4. 会员购买：由 Apple 直接处理</h2>
+        <p>星夜会员订阅与永久买断付款全部由 Apple 的 App Store（StoreKit 2）安全完成。我们拿不到也无法存储你的银行卡或支付账单信息，仅在设备本地向系统确认「是否已开通会员权益」。</p>
+      </section>
+
+      <section class="section-card">
+        <h2>5. 没有广告、没有统计 SDK、没有追踪</h2>
+        <p>SnugGlow 不包含任何广告或第三方统计分析 SDK，不会追踪你在其他 App 或网站上的行为，你的健康与睡眠数据绝不会被出售、共享给第三方或用于广告营销。</p>
+      </section>
+
+      <section class="section-card">
+        <h2>6. 随时可以收回权限与清除数据</h2>
+        <p>你可以随时在 iPhone 的<strong>「设置」→「健康」→「数据访问与设备」→「SnugGlow」</strong>中关闭读取权限；关闭后仍可使用 5 秒手动记录来陪伴每晚睡眠。由于我们没有任何云端备份，删除 App 即可彻底清除本机内的全部本地记录。</p>
+      </section>
+
+      <div class="summary-quote">
+        简单来说：你的苹果健康与睡眠记录 100% 存储在手机本地，我们绝不上传任何外部服务器。
+      </div>
+
+      <section class="contact-card">
+        <h2>7. 联系我们</h2>
+        <p>如果你对本隐私政策或 SnugGlow（<a class="mail-link" href="https://apps.apple.com/app/id6844467602" rel="noopener noreferrer">App Store 主页</a>）有任何疑问，请发送邮件至：<a class="mail-link" href="mailto:snugglow@icloud.com">snugglow@icloud.com</a>。</p>
+      </section>
+    </main>
+
+    <!-- ==================== 繁體中文 ==================== -->
+    <main data-lang-panel="zh-Hant">
+      <section class="hero-card">
+        <span class="badge">100% 手機本機隱私保護</span>
+        <h1>SnugGlow 隱私權政策</h1>
+        <p class="meta">生效與最後更新日期：2026 年 12 月 8 日</p>
+        <p><strong>你的睡眠，只屬於你。</strong>SnugGlow 是一款純本機執行的 App：沒有帳號系統，也沒有自己的伺服器。下面用大白話說清楚我們會碰到哪些資料、放在哪裡。</p>
+      </section>
+
+      <section class="section-card">
+        <h2>1. Apple 健康資料：唯讀，不出手機</h2>
+        <p>在你允許後，SnugGlow 只會讀取 Apple 健康中的「睡眠分析」「心率」與「心率變異性（HRV）」資料，用來溫和呈現每天的身體能量狀態與作息節律。我們不會寫入、修改或刪除你的任何健康紀錄，也絕不會把它們上傳到任何外部伺服器。</p>
+      </section>
+
+      <section class="section-card">
+        <h2>2. 手動睡眠紀錄與偏好設定：存在這台手機裡</h2>
+        <p>你手動填寫的入睡、起床時間、醒來感受、睡眠小目標與夥伴主題偏好，只保存在這台 iPhone 的 App 本機儲存中；晚安日籤與睡眠手賬圖片也在手機本機離線產生。刪除 App 時，這些本機資料會一起被清除。</p>
+      </section>
+
+      <section class="section-card">
+        <h2>3. 桌面與鎖定畫面小工具：同一台手機內傳遞</h2>
+        <p>小工具顯示的能量條與陪伴語，僅透過 iOS 系統提供的本機 App Group 容器（<code>group.com.yuanhao.SleepWatch</code>）在本機的 App 與小工具之間離線傳遞，全程不經過網路。</p>
+      </section>
+
+      <section class="section-card">
+        <h2>4. 會員購買：由 Apple 直接處理</h2>
+        <p>星夜會員訂閱與永久買斷付款全部由 Apple 的 App Store（StoreKit 2）安全完成。我們拿不到也不會儲存你的信用卡或付款資訊，只能從系統得知「是否已開通會員」。</p>
+      </section>
+
+      <section class="section-card">
+        <h2>5. 沒有廣告、沒有統計 SDK、沒有追蹤</h2>
+        <p>SnugGlow 不包含任何廣告或第三方統計分析 SDK，不會追蹤你在其他 App 或網站上的行為，健康與睡眠資料絕不會被出售、分享給第三方或用於廣告與行銷。</p>
+      </section>
+
+      <section class="section-card">
+        <h2>6. 隨時可以收回權限與清除資料</h2>
+        <p>你可以隨時在 iPhone 的<strong>「設定」→「健康」→「資料取用與裝置」→「SnugGlow」</strong>中關閉讀取權限；關閉後仍可使用 5 秒手動記錄來陪伴每晚睡眠。由於沒有任何雲端伺服器備份，移除 App 即可一併清除本機儲存紀錄。</p>
+      </section>
+
+      <div class="summary-quote">
+        簡單來說：你的 Apple 健康與睡眠紀錄 100% 儲存在手機本機，我們絕不上傳任何外部伺服器。
+      </div>
+
+      <section class="contact-card">
+        <h2>7. 聯絡我們</h2>
+        <p>若對本隱私權政策或 SnugGlow（<a class="mail-link" href="https://apps.apple.com/app/id6844467602" rel="noopener noreferrer">App Store 主頁</a>）有任何疑問，歡迎來信至：<a class="mail-link" href="mailto:snugglow@icloud.com">snugglow@icloud.com</a>。</p>
+      </section>
+    </main>
+
+    <!-- ==================== 日本語 ==================== -->
+    <main data-lang-panel="ja">
+      <section class="hero-card">
+        <span class="badge">100% 端末内プライバシー保護</span>
+        <h1>SnugGlow プライバシーポリシー</h1>
+        <p class="meta">発効・最終更新日：2026年12月8日</p>
+        <p><strong>あなたの眠りは、あなただけのもの。</strong>SnugGlow はすべて iPhone 端末内で動作するアプリです。アカウント登録も独自サーバーもありません。どのデータをどこに保存するか分かりやすくご説明します。</p>
+      </section>
+
+      <section class="section-card">
+        <h2>1. ヘルスケアデータ：読み取り専用・端末内のみ</h2>
+        <p>許可いただいた場合に限り、Apple「ヘルスケア」の「睡眠」「心拍数」「心拍変動（HRV）」データを読み取り、日々のからだの充電状態や休息リズムの表示に使用します。健康記録の書き込み・変更・削除や、外部サーバーへの送信は一切行いません。</p>
+      </section>
+
+      <section class="section-card">
+        <h2>2. 手動の睡眠記録と設定：この iPhone 内に保存</h2>
+        <p>手動で入力した就寝・起床時刻、目覚めの気分、睡眠目標、相棒や夜空テーマの設定は、この iPhone のアプリ内ストレージにのみ保存されます。シェア用の充電カードや睡眠手帳の画像もすべて端末内でオフライン生成され、アプリ削除時に消去されます。</p>
+      </section>
+
+      <section class="section-card">
+        <h2>3. ウィジェット連携：端末内の App Group のみ</h2>
+        <p>ホーム画面・ロック画面ウィジェットの表示内容は、iOS の App Group 機能（<code>group.com.yuanhao.SleepWatch</code>）を使って同じ iPhone 内のアプリとウィジェット間でのみ受け渡され、ネットワーク通信は発生しません。</p>
+      </section>
+
+      <section class="section-card">
+        <h2>4. メンバーシップ購入：Apple が決済処理</h2>
+        <p>サブスクリプションおよび買い切りプランの決済はすべて Apple の App Store（StoreKit 2）で行われます。カード情報や請求先情報を当方が取得・保存することはなく、端末上で有効な利用権の有無のみを確認します。</p>
+      </section>
+
+      <section class="section-card">
+        <h2>5. 広告なし・外部解析なし・トラッキングなし</h2>
+        <p>SnugGlow には広告や第三者のアクセス解析 SDK は一切含まれず、他アプリや Web サイト上の行動追跡も行いません。健康データや睡眠記録を第三者へ販売・共有したり、広告・マーケティング目的に利用することは決してありません。</p>
+      </section>
+
+      <section class="section-card">
+        <h2>6. 権限の変更とデータ消去</h2>
+        <p>iPhone の<strong>「設定」→「ヘルスケア」→「データアクセスとデバイス」→「SnugGlow」</strong>からいつでも読み取り権限をオフにでき、その後も手動記録をご利用いただけます。外部サーバーにデータは存在しないため、アプリを削除すると端末内の記録もすべて消去されます。</p>
+      </section>
+
+      <div class="summary-quote">
+        ひとことで言うと、あなたのヘルスケアと睡眠の記録は 100% この iPhone 内にのみ保存され、外部サーバーへ送信されることはありません。
+      </div>
+
+      <section class="contact-card">
+        <h2>7. お問い合わせ</h2>
+        <p>本プライバシーポリシーまたは SnugGlow（<a class="mail-link" href="https://apps.apple.com/app/id6844467602" rel="noopener noreferrer">App Store</a>）に関するご質問は、<a class="mail-link" href="mailto:snugglow@icloud.com">snugglow@icloud.com</a> までメールにてご連絡ください。</p>
+      </section>
+    </main>
+
+    <!-- ==================== 한국어 ==================== -->
+    <main data-lang-panel="ko">
+      <section class="hero-card">
+        <span class="badge">100% 기기 내 개인정보 보호</span>
+        <h1>SnugGlow 개인정보 처리방침</h1>
+        <p class="meta">시행 및 최종 업데이트: 2026년 12월 8일</p>
+        <p><strong>당신의 수면은 오직 당신만의 것.</strong> SnugGlow는 iPhone 기기 안에서만 작동하는 온디바이스 앱입니다. 회원가입도, 자체 외부 서버도 없습니다. 어떤 데이터가 어디에 머무는지 쉽게 안내해 드립니다.</p>
+      </section>
+
+      <section class="section-card">
+        <h2>1. Apple 건강 데이터: 읽기 전용 · 기기 내 보관</h2>
+        <p>사용자가 명시적으로 허용한 경우에만 Apple 건강의 수면 분석, 심박수, 심박 변이도(HRV) 데이터를 읽어 일일 몸 충전 상태와 휴식 리듬을 부드럽게 보여 줍니다. 건강 기록을 수정·삭제하거나 외부 서버로 전송하는 일은 절대 없습니다.</p>
+      </section>
+
+      <section class="section-card">
+        <h2>2. 직접 기록한 수면 및 설정: 이 iPhone 안에만 저장</h2>
+        <p>직접 입력한 취침·기상 시각, 아침 기분, 수면 목표 및 수면 친구 테마 설정은 이 iPhone의 앱 로컬 저장소에만 보관됩니다. 공유용 수면 카드와 수면 저널 이미지 역시 기기 내에서 오프라인으로 생성되며, 앱을 삭제하면 함께 지워집니다.</p>
+      </section>
+
+      <section class="section-card">
+        <h2>3. 위젯 연동: 기기 내부 App Group 전달</h2>
+        <p>홈 화면 및 잠금 화면 위젯에 표시되는 에너지 바와 한마디는 iOS의 App Group 컨테이너(<code>group.com.yuanhao.SleepWatch</code>)를 통해 같은 기기 내부에서만 전달되며 네트워크를 거치지 않습니다.</p>
+      </section>
+
+      <section class="section-card">
+        <h2>4. 멤버십 결제: Apple에서 직접 처리</h2>
+        <p>모든 구독 및 평생 소장 결제는 Apple App Store(StoreKit 2)에서 안전하게 처리됩니다. 저희는 카드 번호나 결제 상세 정보를 수집하거나 볼 수 없으며, 기기에서 멤버십 활성화 여부만 확인합니다.</p>
+      </section>
+
+      <section class="section-card">
+        <h2>5. 광고 없음 · 분석 SDK 없음 · 추적 없음</h2>
+        <p>SnugGlow에는 광고나 제3자 분석 SDK가 전혀 포함되어 있지 않으며, 다른 앱이나 웹사이트에서의 활동을 추적하지 않습니다. 건강 및 수면 데이터를 제3자에게 판매·공유하거나 마케팅에 사용하는 일은 결코 없습니다.</p>
+      </section>
+
+      <section class="section-card">
+        <h2>6. 언제든 권한 철회 및 데이터 삭제 가능</h2>
+        <p><strong>iPhone '설정' → '건강' → '데이터 접근 및 기기' → 'SnugGlow'</strong>에서 언제든 읽기 권한을 끌 수 있으며, 이후에도 5초 간편 수동 기록을 계속 이용할 수 있습니다. 외부 서버 사본이 없으므로 앱을 삭제하면 기기 내 로컬 기록이 즉시 삭제됩니다.</p>
+      </section>
+
+      <div class="summary-quote">
+        한마디로 요약하면, 당신의 Apple 건강 및 수면 기록은 100% 이 iPhone 안에만 보관되며 어떠한 외부 서버로도 전송되지 않습니다.
+      </div>
+
+      <section class="contact-card">
+        <h2>7. 문의하기</h2>
+        <p>개인정보 처리방침 또는 SnugGlow(<a class="mail-link" href="https://apps.apple.com/app/id6844467602" rel="noopener noreferrer">App Store</a>)에 관한 문의 사항은 <a class="mail-link" href="mailto:snugglow@icloud.com">snugglow@icloud.com</a>으로 연락해 주세요.</p>
+      </section>
+    </main>
+
+    <footer>
+      <p>© 2026 SnugGlow · <a class="mail-link" href="https://apps.apple.com/app/id6844467602" rel="noopener noreferrer">Download on the App Store</a> · <a class="mail-link" href="mailto:snugglow@icloud.com">snugglow@icloud.com</a></p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var titles = {
+        "en": "SnugGlow — Privacy Policy",
+        "zh-Hans": "SnugGlow — 隐私政策",
+        "zh-Hant": "SnugGlow — 隱私權政策",
+        "ja": "SnugGlow — プライバシーポリシー",
+        "ko": "SnugGlow — 개인정보 처리방침"
+      };
+      var navLabels = {
+        "en": "Support & FAQ →",
+        "zh-Hans": "技术支持与常见问题 →",
+        "zh-Hant": "技術支援與常見問題 →",
+        "ja": "サポート・よくある質問 →",
+        "ko": "고객지원 및 FAQ →"
+      };
+
+      function matchLocale(raw) {
+        if (!raw) return null;
+        var s = String(raw).trim().replace(/_/g, "-").toLowerCase();
+        if (s === "zh-hans" || s === "hans") return "zh-Hans";
+        if (s === "zh-hant" || s === "hant") return "zh-Hant";
+        if (s.indexOf("zh") === 0) {
+          var parts = s.split("-");
+          if (s.indexOf("hant") !== -1 || parts.indexOf("tw") !== -1 || parts.indexOf("hk") !== -1 || parts.indexOf("mo") !== -1) {
+            return "zh-Hant";
+          }
+          return "zh-Hans";
+        }
+        if (s.indexOf("ja") === 0) return "ja";
+        if (s.indexOf("ko") === 0) return "ko";
+        if (s.indexOf("en") === 0) return "en";
+        return null;
+      }
+
+      function detectInitialLang() {
+        try {
+          var params = new URLSearchParams(window.location.search);
+          var fromQuery = matchLocale(params.get("lang"));
+          if (fromQuery) return fromQuery;
+        } catch (e) {}
+        var list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || "en"];
+        var primary = list[0];
+        return matchLocale(primary) || "en";
+      }
+
+      function applyLang(lang, updateUrl) {
+        var target = titles[lang] ? lang : "en";
+        document.documentElement.lang = target;
+        document.title = titles[target];
+        var panels = document.querySelectorAll("[data-lang-panel]");
+        for (var i = 0; i < panels.length; i++) {
+          var active = panels[i].getAttribute("data-lang-panel") === target;
+          panels[i].classList.toggle("active", active);
+        }
+        var btns = document.querySelectorAll("[data-set-lang]");
+        for (var j = 0; j < btns.length; j++) {
+          var pressed = btns[j].getAttribute("data-set-lang") === target;
+          btns[j].setAttribute("aria-pressed", pressed ? "true" : "false");
+        }
+        var nav = document.getElementById("supportNavLink");
+        if (nav) {
+          nav.textContent = navLabels[target];
+          nav.setAttribute("href", "support.html?lang=" + encodeURIComponent(target));
+        }
+        if (updateUrl && window.history && window.history.replaceState) {
+          try {
+            var u = new URL(window.location.href);
+            u.searchParams.set("lang", target);
+            window.history.replaceState(null, "", u.toString());
+          } catch (e) {}
+        }
+      }
+
+      var buttons = document.querySelectorAll("[data-set-lang]");
+      for (var k = 0; k < buttons.length; k++) {
+        buttons[k].addEventListener("click", function () {
+          applyLang(this.getAttribute("data-set-lang"), true);
+        });
+      }
+
+      applyLang(detectInitialLang(), false);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SnugGlow — Cozy Sleep Companionship</title>
+  <meta name="description" content="SnugGlow — Cozy, zero-pressure sleep companionship for iPhone. 100% on-device privacy.">
+  <style>
+    :root {
+      --bg-top: #17152b;
+      --bg-bottom: #231f3d;
+      --card: rgba(255, 255, 255, 0.065);
+      --card-border: rgba(255, 255, 255, 0.11);
+      --text-primary: #f6f4fb;
+      --text-secondary: #cbc6dc;
+      --text-tertiary: #9a94b3;
+      --honey: #f6cf7d;
+      --mint: #8edfc3;
+      --lavender: #b9a6f2;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "SF Pro Text", "PingFang SC", "PingFang TC", "Hiragino Sans", "Apple SD Gothic Neo", "Noto Sans CJK SC", sans-serif;
+      color: var(--text-primary);
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, rgba(185, 166, 242, 0.34), rgba(246, 207, 125, 0.2));
+      border: 1px solid rgba(246, 207, 125, 0.48);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lang-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--card-border);
+    }
+    .lang-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-btn[aria-pressed="true"] {
+      background: var(--honey);
+      color: #17152b;
+    }
+    .hero {
+      background: linear-gradient(145deg, rgba(246, 207, 125, 0.12), rgba(185, 166, 242, 0.1));
+      border: 1px solid rgba(246, 207, 125, 0.3);
+      border-radius: 26px;
+      padding: 32px 26px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 1.9rem;
+      line-height: 1.28;
+    }
+    .lead {
+      margin: 0 auto 22px;
+      max-width: 520px;
+      color: var(--text-secondary);
+      font-size: 1rem;
+    }
+    .cta-btn {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 999px;
+      background: var(--honey);
+      color: #17152b;
+      font-weight: 700;
+      font-size: 0.98rem;
+      text-decoration: none;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    .link-card {
+      display: block;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 20px;
+      text-decoration: none;
+      color: var(--text-primary);
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+    .link-card:hover {
+      border-color: rgba(246, 207, 125, 0.45);
+      background: rgba(255, 255, 255, 0.09);
+    }
+    .link-card h2 {
+      margin: 0 0 6px;
+      font-size: 1.08rem;
+      color: var(--mint);
+    }
+    .link-card p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+    footer {
+      margin-top: 32px;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--text-tertiary);
+    }
+    footer a {
+      color: var(--lavender);
+      text-decoration: none;
+    }
+    [data-lang-panel] { display: none; }
+    [data-lang-panel].active { display: block; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="brand" href="index.html">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z" fill="#F6CF7D"/>
+            <circle cx="17.5" cy="6.5" r="1.4" fill="#8EDFC3"/>
+          </svg>
+        </span>
+        <span>SnugGlow</span>
+      </a>
+      <nav class="lang-bar" aria-label="Language selector">
+        <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="true">English</button>
+        <button type="button" class="lang-btn" data-set-lang="zh-Hans" aria-pressed="false">简体中文</button>
+        <button type="button" class="lang-btn" data-set-lang="zh-Hant" aria-pressed="false">繁體中文</button>
+        <button type="button" class="lang-btn" data-set-lang="ja" aria-pressed="false">日本語</button>
+        <button type="button" class="lang-btn" data-set-lang="ko" aria-pressed="false">한국어</button>
+      </nav>
+    </div>
+
+    <main data-lang-panel="en" class="active">
+      <section class="hero">
+        <h1>Cozy Sleep Companionship</h1>
+        <p class="lead">A gentle sleep companion for iPhone that reflects your daily body energy with zero pressure and 100% on-device privacy.</p>
+        <a class="cta-btn" href="https://apps.apple.com/app/id6844467602" rel="noopener noreferrer">Download on the App Store</a>
+      </section>
+      <div class="grid">
+        <a class="link-card" data-nav-privacy href="privacy.html?lang=en">
+          <h2>Privacy Policy →</h2>
+          <p>100% local on your iPhone. Read-only Apple Health access, zero accounts, zero servers, and zero tracking.</p>
+        </a>
+        <a class="link-card" data-nav-support href="support.html?lang=en">
+          <h2>Support &amp; Help Center →</h2>
+          <p>Guides for Apple Health sync, Home &amp; Lock Screen widgets, subscription management, and email support.</p>
+        </a>
+      </div>
+    </main>
+
+    <main data-lang-panel="zh-Hans">
+      <section class="hero">
+        <h1>温柔陪你好好睡觉</h1>
+        <p class="lead">不制造焦虑的 iPhone 睡眠小伙伴，温和呈现每天的身体能量状态，100% 手机本地存储保护隐私。</p>
+        <a class="cta-btn" href="https://apps.apple.com/app/id6844467602" rel="noopener noreferrer">前往 App Store 下载</a>
+      </section>
+      <div class="grid">
+        <a class="link-card" data-nav-privacy href="privacy.html?lang=zh-Hans">
+          <h2>隐私政策 →</h2>
+          <p>苹果健康只读不出手机，无账号、无自有服务器、零广告与零跨应用追踪。</p>
+        </a>
+        <a class="link-card" data-nav-support href="support.html?lang=zh-Hans">
+          <h2>技术支持与常见问题 →</h2>
+          <p>健康数据同步、桌面与锁屏小组件添加、订阅管理与官方联系邮箱说明。</p>
+        </a>
+      </div>
+    </main>
+
+    <main data-lang-panel="zh-Hant">
+      <section class="hero">
+        <h1>溫柔陪你好好睡覺</h1>
+        <p class="lead">不製造焦慮的 iPhone 睡眠小夥伴，溫和呈現每天的身體能量狀態，100% 手機本機儲存守護隱私。</p>
+        <a class="cta-btn" href="https://apps.apple.com/app/id6844467602" rel="noopener noreferrer">前往 App Store 下載</a>
+      </section>
+      <div class="grid">
+        <a class="link-card" data-nav-privacy href="privacy.html?lang=zh-Hant">
+          <h2>隱私權政策 →</h2>
+          <p>Apple 健康唯讀不出手機，無帳號、無自有伺服器、零廣告與零追蹤。</p>
+        </a>
+        <a class="link-card" data-nav-support href="support.html?lang=zh-Hant">
+          <h2>技術支援與常見問題 →</h2>
+          <p>健康資料同步、桌面與鎖定畫面小工具設定、訂閱管理與官方聯絡信箱。</p>
+        </a>
+      </div>
+    </main>
+
+    <main data-lang-panel="ja">
+      <section class="hero">
+        <h1>やさしいおやすみ相棒</h1>
+        <p class="lead">プレッシャーをかけずに毎晩のからだの充電を見守る iPhone 睡眠コンパニオン。データは 100% 端末内に保存されます。</p>
+        <a class="cta-btn" href="https://apps.apple.com/app/id6844467602" rel="noopener noreferrer">App Store で入手</a>
+      </section>
+      <div class="grid">
+        <a class="link-card" data-nav-privacy href="privacy.html?lang=ja">
+          <h2>プライバシーポリシー →</h2>
+          <p>ヘルスケアは読み取り専用・端末内のみ。アカウント不要、独自サーバーなし、広告・追跡なし。</p>
+        </a>
+        <a class="link-card" data-nav-support href="support.html?lang=ja">
+          <h2>サポート・よくある質問 →</h2>
+          <p>ヘルスケア連携、ウィジェット追加方法、サブスクリプション管理とメール窓口。</p>
+        </a>
+      </div>
+    </main>
+
+    <main data-lang-panel="ko">
+      <section class="hero">
+        <h1>포근하게 함께하는 수면 친구</h1>
+        <p class="lead">부담 없이 매일 밤 몸의 에너지를 부드럽게 살펴보는 iPhone 수면 동반자. 모든 데이터는 100% 기기 안에만 보관됩니다.</p>
+        <a class="cta-btn" href="https://apps.apple.com/app/id6844467602" rel="noopener noreferrer">App Store에서 다운로드</a>
+      </section>
+      <div class="grid">
+        <a class="link-card" data-nav-privacy href="privacy.html?lang=ko">
+          <h2>개인정보 처리방침 →</h2>
+          <p>Apple 건강 읽기 전용·기기 내 보관. 회원가입 없음, 외부 서버 없음, 광고 및 추적 없음.</p>
+        </a>
+        <a class="link-card" data-nav-support href="support.html?lang=ko">
+          <h2>고객지원 및 자주 묻는 질문 →</h2>
+          <p>건강 데이터 연동, 위젯 설정, 구독 관리 및 공식 지원 이메일 안내.</p>
+        </a>
+      </div>
+    </main>
+
+    <footer>
+      <p>© 2026 SnugGlow · <a href="mailto:snugglow@icloud.com">snugglow@icloud.com</a></p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var titles = {
+        "en": "SnugGlow — Cozy Sleep Companionship",
+        "zh-Hans": "SnugGlow — 温柔陪你好好睡觉",
+        "zh-Hant": "SnugGlow — 溫柔陪你好好睡覺",
+        "ja": "SnugGlow — やさしいおやすみ相棒",
+        "ko": "SnugGlow — 포근하게 함께하는 수면 친구"
+      };
+      function matchLocale(raw) {
+        if (!raw) return null;
+        var s = String(raw).trim().replace(/_/g, "-").toLowerCase();
+        if (s === "zh-hans" || s === "hans") return "zh-Hans";
+        if (s === "zh-hant" || s === "hant") return "zh-Hant";
+        if (s.indexOf("zh") === 0) {
+          var p = s.split("-");
+          if (s.indexOf("hant") !== -1 || p.indexOf("tw") !== -1 || p.indexOf("hk") !== -1 || p.indexOf("mo") !== -1) return "zh-Hant";
+          return "zh-Hans";
+        }
+        if (s.indexOf("ja") === 0) return "ja";
+        if (s.indexOf("ko") === 0) return "ko";
+        if (s.indexOf("en") === 0) return "en";
+        return null;
+      }
+      function detectInitialLang() {
+        try {
+          var q = matchLocale(new URLSearchParams(window.location.search).get("lang"));
+          if (q) return q;
+        } catch (e) {}
+        var list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || "en"];
+        return matchLocale(list[0]) || "en";
+      }
+      function applyLang(lang) {
+        var t = titles[lang] ? lang : "en";
+        document.documentElement.lang = t;
+        document.title = titles[t];
+        var panels = document.querySelectorAll("[data-lang-panel]");
+        for (var i = 0; i < panels.length; i++) {
+          panels[i].classList.toggle("active", panels[i].getAttribute("data-lang-panel") === t);
+        }
+        var btns = document.querySelectorAll("[data-set-lang]");
+        for (var j = 0; j < btns.length; j++) {
+          btns[j].setAttribute("aria-pressed", btns[j].getAttribute("data-set-lang") === t ? "true" : "false");
+        }
+      }
+      var buttons = document.querySelectorAll("[data-set-lang]");
+      for (var k = 0; k < buttons.length; k++) {
+        buttons[k].addEventListener("click", function () { applyLang(this.getAttribute("data-set-lang")); });
+      }
+      applyLang(detectInitialLang());
+    })();
+  </script>
+</body>
+</html>
